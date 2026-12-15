@@ -1,45 +1,31 @@
 
-#ifndef PROJECT01_SHUTTLETRIP_H
-#define PROJECT01_SHUTTLETRIP_H
+#ifndef PROJECT01_EXPRESSTRIP_H
+#define PROJECT01_EXPRESSTRIP_H
 
-#include "DistanceKm.h"
-#include <string>
-#include <iosfwd>
+#include "ShuttleTrip.h"
 
 namespace project01 {
 
-class ShuttleTrip {
+class ExpressTrip : public ShuttleTrip {
 private:
-    int id;
-    std::string destination;
-    DistanceKm distance;
-    int seats;
-    bool dispatched;
-
-protected:
-    void showCommon(std::ostream& out) const;
+    std::string directServiceLabel;
 
 public:
-    ShuttleTrip();
+    ExpressTrip();
 
-    ShuttleTrip(int id,
+    ExpressTrip(int id,
                 const std::string& destination,
                 const DistanceKm& distance,
-                int seats);
+                int seats,
+                const std::string& label);
 
-    virtual ~ShuttleTrip();
+    ~ExpressTrip() override;
 
-    int getId() const;
-    const std::string& getDestination() const;
-    DistanceKm getDistance() const;
-    int getSeats() const;
-    bool isDispatched() const;
+    const std::string& getDirectServiceLabel() const;
 
-    bool markDispatched();
-
-    virtual int estimateTravelTime() const = 0;
-    virtual int fuelCost() const = 0;
-    virtual void show() const = 0;
+    int estimateTravelTime() const override;
+    int fuelCost() const override;
+    void show() const override;
 };
 
 }
