@@ -1,1 +1,1 @@
-[Open Mariam](Mariam.pdf)
+![Mariam](Mariam.png)
