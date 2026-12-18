@@ -1,7 +1,9 @@
 
 #include <iostream>
 #include <limits>
+
 #include "Driver.h"
+#include "DistanceKm.h"
 #include "LocalTrip.h"
 #include "ExpressTrip.h"
 #include "TripPlanner.h"
@@ -35,7 +37,6 @@ int main() {
     std::cout << "Sixth Trip: "
               << planner.addTrip(&trip6) << '\n';
 
-    std::cout << "\n===== All Trips =====\n";
     planner.showTrips();
 
     std::cout << "\n===== Trip Details =====\n";
@@ -91,6 +92,7 @@ int main() {
         std::cout << "Enter Choice: ";
 
         if (!(std::cin >> choice)) {
+
             std::cout << "Invalid input! Enter a number.\n";
 
             if (std::cin.eof())
@@ -100,6 +102,7 @@ int main() {
             std::cin.ignore(
                 std::numeric_limits<std::streamsize>::max(), '\n'
             );
+
             continue;
         }
 
@@ -116,10 +119,12 @@ int main() {
 
             if (!(std::cin >> id)) {
                 std::cout << "Invalid Trip ID!\n";
+
                 std::cin.clear();
                 std::cin.ignore(
                     std::numeric_limits<std::streamsize>::max(), '\n'
                 );
+
                 break;
             }
 
@@ -127,10 +132,12 @@ int main() {
 
             if (!(std::cin >> passengers)) {
                 std::cout << "Invalid Passengers!\n";
+
                 std::cin.clear();
                 std::cin.ignore(
                     std::numeric_limits<std::streamsize>::max(), '\n'
                 );
+
                 break;
             }
 
