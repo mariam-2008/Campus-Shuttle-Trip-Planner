@@ -73,4 +73,4 @@ void ShuttleTrip::showCommon(std::ostream& out) const {
 }
 
 }
-غ لا
+
