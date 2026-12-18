@@ -37,6 +37,12 @@ int main() {
     std::cout << "Sixth Trip: "
               << planner.addTrip(&trip6) << '\n';
 
+    // Invalid ID test
+    LocalTrip invalidTrip(0, "Invalid", DistanceKm(5), 4, 2);
+
+    std::cout << "Invalid ID: "
+              << planner.addTrip(&invalidTrip) << '\n';
+
     planner.showTrips();
 
     std::cout << "\n===== Trip Details =====\n";
@@ -44,7 +50,8 @@ int main() {
 
     planner.showDriver();
 
-    std::cout << "\n===== Distance Test =====\n";
+    // Distance tests
+    std::cout << "\n===== Distance Tests =====\n";
 
     DistanceKm d1(10);
     DistanceKm d2(10);
@@ -52,6 +59,51 @@ int main() {
     std::cout << "Distance: " << d1 << '\n';
     std::cout << "Equal: " << (d1 == d2) << '\n';
 
+    // Invalid constructor test
+    DistanceKm invalidDistance(40);
+
+    std::cout << "Invalid Distance: "
+              << invalidDistance << '\n';
+
+    // Invalid setter test
+    DistanceKm d3(15);
+
+    std::cout << "Invalid Update: "
+              << d3.setValue(40) << '\n';
+
+    std::cout << "Previous Value: "
+              << d3 << '\n';
+
+    // Copy constructor test
+    DistanceKm original(12);
+    DistanceKm copied = original;
+
+    copied.setValue(20);
+
+    std::cout << "Original Distance: "
+              << original << '\n';
+
+    std::cout << "Copied Distance: "
+              << copied << '\n';
+
+    // Object lifetime test
+    std::cout << "\n===== Scope Test =====\n";
+
+    {
+        LocalTrip temporaryTrip(
+            200,
+            "Temporary Campus",
+            DistanceKm(5),
+            4,
+            2
+        );
+
+        temporaryTrip.show();
+    }
+
+    std::cout << "Temporary Object Destroyed\n";
+
+    // Dispatch tests
     std::cout << "\n===== Dispatch Tests =====\n";
 
     std::cout << "Initial Fuel: "
@@ -67,7 +119,8 @@ int main() {
               << planner.getRemainingFuel() << '\n';
 
     std::cout << "Travel Time: "
-              << trip1.estimateTravelTime() << " minutes\n";
+              << trip1.estimateTravelTime()
+              << " minutes\n";
 
     std::cout << "Repeated Dispatch: "
               << planner.dispatch(101, 3) << '\n';
@@ -80,9 +133,11 @@ int main() {
 
     planner.showTotals();
 
+    // Menu
     int choice = -1;
 
     do {
+
         std::cout << "\n===== MENU =====\n";
         std::cout << "1. Show Trips\n";
         std::cout << "2. Dispatch Trip\n";
@@ -100,7 +155,8 @@ int main() {
 
             std::cin.clear();
             std::cin.ignore(
-                std::numeric_limits<std::streamsize>::max(), '\n'
+                std::numeric_limits<std::streamsize>::max(),
+                '\n'
             );
 
             continue;
@@ -113,6 +169,7 @@ int main() {
             break;
 
         case 2: {
+
             int id, passengers;
 
             std::cout << "Enter Trip ID: ";
@@ -122,7 +179,8 @@ int main() {
 
                 std::cin.clear();
                 std::cin.ignore(
-                    std::numeric_limits<std::streamsize>::max(), '\n'
+                    std::numeric_limits<std::streamsize>::max(),
+                    '\n'
                 );
 
                 break;
@@ -135,7 +193,8 @@ int main() {
 
                 std::cin.clear();
                 std::cin.ignore(
-                    std::numeric_limits<std::streamsize>::max(), '\n'
+                    std::numeric_limits<std::streamsize>::max(),
+                    '\n'
                 );
 
                 break;
