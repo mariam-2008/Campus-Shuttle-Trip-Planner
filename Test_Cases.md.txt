@@ -1,0 +1,67 @@
+# Test Cases — Campus Shuttle Trip Planner
+
+**Project:** 23  
+**Group:** 01  
+**Course:** Object-Oriented Programming in C++  
+**Language:** C++11
+
+> **Testing note:** The project was compiled and executed using the build command below. The actual results in this document are based on the program output observed during that run. All 12 test cases were demonstrated successfully in the current `main.cpp` run.
+
+## Test Cases
+
+| No. | Test input / action | Expected result | Actual result | Status |
+|---:|---|---|---|---|
+| 1 | Create a `LocalTrip` with a distance of 10 km. | Estimated travel time is 30 minutes (`10 × 3`). | Output displayed: `Estimated Time: 30 minutes`. | PASS |
+| 2 | Create an `ExpressTrip` with a distance of 8 km. | Estimated travel time is 16 minutes (`8 × 2`). | Output displayed: `Estimated Time: 16 minutes`. | PASS |
+| 3 | From the initial program state, use fuel of 6 units and dispatch local trip ID 101, distance 10 km, 3 passengers, and 4 seats. | Dispatch succeeds; remaining fuel is 4 units; successful-dispatch counter is 1 at this point. | Dispatch returned `1`; remaining fuel displayed `4`; travel time displayed `30 minutes`. | PASS |
+| 4 | Before dispatching trip 101, attempt to assign 5 passengers when the trip has 4 seats. | The request is rejected; fuel and trip status remain unchanged. | `Invalid Passengers: 0`; the following valid dispatch succeeded with the original fuel amount of 6. | PASS |
+| 5 | Dispatch trip 101 again after its successful dispatch. | The second dispatch is rejected; fuel and successful-dispatch counter remain unchanged. | `Repeated Dispatch: 0`. | PASS |
+| 6 | Add another trip using the already-used ID 101. | The duplicate ID is rejected; the trip list remains unchanged. | `Duplicate ID: 0`. | PASS |
+| 7 | Add a trip with the invalid ID 0. | The trip is rejected. | `Invalid ID: 0`. | PASS |
+| 8 | Add a sixth trip when the trip list already contains five entries. | The new trip is rejected; the list remains at five trips. | `Sixth Trip: 0`; the displayed trip list contains the five accepted trips. | PASS |
+| 9 | Construct `DistanceKm(40)`. | The invalid distance is handled safely and the default distance is 1 km. | Output displayed: `Invalid Distance: 1 km`. | PASS |
+| 10 | Set an existing `DistanceKm` value to 40 km. | The update is rejected; the previous valid value is preserved. | Update returned `0`; output displayed: `Previous Value: 15 km`. | PASS |
+| 11 | Copy a `DistanceKm` object, then change only the copied object. | The original object's value remains unchanged. | Output displayed: `Original Distance: 12 km` and `Copied Distance: 20 km`. | PASS |
+| 12 | Create a temporary trip inside an inner scope. | The construction and destruction trace is displayed. | Output displayed the temporary trip construction, followed by `LocalTrip destroyed`, `ShuttleTrip destroyed`, and `Temporary Object Destroyed`. | PASS |
+
+## Required Numerical Example
+
+The numerical example was demonstrated during the program run:
+
+- Initial fuel: **6 units**
+- Trip type: **LocalTrip**
+- Trip distance: **10 km**
+- Passengers: **3**
+- Available seats: **4**
+- Estimated travel time: `10 × 3 = 30 minutes`
+- Fuel cost for local dispatch: **2 units**
+- Remaining fuel after the local dispatch: `6 − 2 = 4 units`
+- Successful-dispatch counter immediately after the local dispatch: **1**
+
+## Minimum Demonstration Checklist
+
+- [x] Show both derived trip types: `LocalTrip` and `ExpressTrip`.
+- [x] Show one successful dispatch.
+- [x] Show rejection of 5 passengers for a trip with 4 seats.
+- [x] Show rejection when dispatching an already-dispatched trip again.
+- [x] Show rejection of a duplicate trip ID and a sixth trip.
+- [x] Show an inner-scope object lifetime trace.
+- [x] Reproduce the numerical example from the initial fuel state.
+
+## Build and Run
+
+The project compiled successfully with the following command:
+
+```bash
+g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude src/*.cpp main/main.cpp -o shuttle
+```
+
+Run:
+
+```bash
+./shuttle
+```
+
+**Build result:** Successful compilation with no compiler errors or warnings in the tested environment.
+
+**Execution result:** The program ran and displayed the test outputs listed above.
