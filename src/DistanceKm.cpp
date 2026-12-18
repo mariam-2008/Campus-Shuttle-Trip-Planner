@@ -1,36 +1,24 @@
-
 #include "DistanceKm.h"
+#include <iostream>
+using namespace std;
 
-namespace project01 {
-
-DistanceKm::DistanceKm() : value(1) {}
-
-DistanceKm::DistanceKm(int value) : value(1) {
-    setValue(value);
+DistanceKm::DistanceKm(double val) {
+    if (val < 0 || val > 40)
+        value = 0;
+    else
+        value = val;
 }
 
-int DistanceKm::getValue() const {
+double DistanceKm::getValue() const {
     return value;
 }
 
-bool DistanceKm::setValue(int value) {
-    if (value < 1 || value > 30) {
-        return false;
-    }
-
-    this->value = value;
-    return true;
+void DistanceKm::setValue(double val) {
+    if (val >= 0 && val <= 40)
+        value = val;
 }
 
-bool DistanceKm::operator==(const DistanceKm& other) const {
-    return value == other.value;
-}
-
-std::ostream& operator<<(std::ostream& out,
-                         const DistanceKm& distance) {
-    out << distance.value << " km";
+ostream& operator<<(ostream& out, const DistanceKm& distance) {
+    out << distance.getValue() << " km";
     return out;
 }
-
-}
-
